@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Тренажёры: СТАЛЬ, Якутск</title>
+  <meta name="description" content="Тренажёры тренажёрного зала СТАЛЬ в Якутске.">
+  <meta name="theme-color" content="#08080A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+
+<!-- ШАПКА: копируйте без изменений на остальные страницы -->
+<header class="header">
+  <div class="container header-row">
+    <a class="logo" href="index.html">СТАЛЬ</a>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <a href="clubs.html">Филиалы и карты</a>
+      <a href="equipment.html" aria-current="page">Тренажёры</a>
+      <a href="prices.html">Абонементы</a>
+      <a href="contacts.html">Контакты</a>
+      <button class="btn btn-accent" type="button" data-modal>Записаться</button>
+    </nav>
+    <button class="btn btn-accent header-cta" type="button" data-modal>Записаться</button>
+    <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <h1 class="page-title">Тренажёры</h1>
+<div class="grid grid-3"><article class="card"><div class="photo" data-label="images/zone-weights.jpg"><img src="images/zone-weights.jpg" alt="Свободные веса" loading="lazy" onerror="this.remove()"></div><h3 style="margin-top:20px">Свободные веса</h3><p class="muted">Штанги, гантели и стойки.</p></article><article class="card"><div class="photo" data-label="images/zone-machines.jpg"><img src="images/zone-machines.jpg" alt="Тренажёры" loading="lazy" onerror="this.remove()"></div><h3 style="margin-top:20px">Тренажёры</h3><p class="muted">Силовые и блочные тренажёры на все группы мышц.</p></article><article class="card"><div class="photo" data-label="images/zone-cardio.jpg"><img src="images/zone-cardio.jpg" alt="Кардио" loading="lazy" onerror="this.remove()"></div><h3 style="margin-top:20px">Кардио</h3><p class="muted">Дорожки, эллипсы и велотренажёры.</p></article></div>
+    </div>
+  </section>
+</main>
+
+<!-- ПОДВАЛ: копируйте на остальные страницы -->
+<footer class="footer">
+  <div class="container grid grid-3">
+    <div><a class="logo" href="index.html">СТАЛЬ</a><p class="muted">Пн–Пт 07:00–22:00<br>Сб–Вс 09:00–21:00</p></div>
+    <nav aria-label="Меню в подвале">
+      <a href="index.html">Главная</a><a href="clubs.html">Филиалы и карты</a><a href="equipment.html">Тренажёры</a><a href="prices.html">Абонементы</a><a href="contacts.html">Контакты</a>
+    </nav>
+    <div><a data-link="phone" href="tel:+79243695111">+7 924-369-51-11</a><a data-link="email" href="mailto:stal.fit_ykt@mail.ru">stal.fit_ykt@mail.ru</a><a data-link="vk" href="https://vk.ru/id710633212" target="_blank" rel="noopener">ВКонтакте</a><a data-link="telegram" href="https://t.me/stalfitykt" target="_blank" rel="noopener">Telegram</a><a data-link="whatsapp" href="https://wa.me/79243695111" target="_blank" rel="noopener">WhatsApp</a><p class="muted">© <span data-year>2026</span> СТАЛЬ</p></div>
+  </div>
+</footer>
+
+<script src="script.js?v=6" onerror="document.body.insertAdjacentHTML('afterbegin','<p class=js-error>Не загрузился script.js: положите его в одну папку со страницами.</p>')"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Абонементы и цены: тренажёрный зал СТАЛЬ в Якутске</title>
+  <meta name="description" content="Калькулятор абонементов СТАЛЬ: тарифы, льготы и цены в трёх филиалах Якутска.">
+  <meta name="theme-color" content="#08080A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+
+<!-- ШАПКА: копируйте без изменений на остальные страницы -->
+<header class="header">
+  <div class="container header-row">
+    <a class="logo" href="index.html">СТАЛЬ</a>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <a href="clubs.html">Филиалы и карты</a>
+      <a href="equipment.html">Тренажёры</a>
+      <a href="prices.html" aria-current="page">Абонементы</a>
+      <a href="contacts.html">Контакты</a>
+      <button class="btn btn-accent" type="button" data-modal>Записаться</button>
+    </nav>
+    <button class="btn btn-accent header-cta" type="button" data-modal>Записаться</button>
+    <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <h1 class="page-title">Абонементы</h1>
+      <h3>Шаг 1. Срок абонемента</h3>
+      <div class="chips" role="group" aria-label="Срок абонемента"><button class="btn chip" type="button" data-term="1" aria-pressed="true">1 мес</button><button class="btn chip" type="button" data-term="2" aria-pressed="false">2 мес</button><button class="btn chip" type="button" data-term="3" aria-pressed="false">3 мес</button><button class="btn chip" type="button" data-term="6" aria-pressed="false">6 мес</button><button class="btn chip" type="button" data-term="12" aria-pressed="false">12 мес</button></div>
+      <h3>Шаг 2. Ваша льгота или категория</h3>
+      <div class="chips" role="group" aria-label="Льгота"><button class="btn chip" type="button" data-discount="0" aria-pressed="true">Без льгот (0%)</button><button class="btn chip" type="button" data-discount="10" aria-pressed="false">Семейный (-10%)</button><button class="btn chip" type="button" data-discount="15" aria-pressed="false">Студенты очного, пенсионеры, школьники, инвалиды, участники и семьи СВО, многодетные (-15%)</button><button class="btn chip" type="button" data-discount="20" aria-pressed="false">Члены профсоюза (-20%)</button><button class="btn chip" type="button" data-discount="35" aria-pressed="false">Сотрудники МВД (-35%, только на 1 мес)</button></div>
+      <p class="hint" role="status"></p>
+      <div class="grid grid-4">
+<article class="card tariff" data-prices="3750,6500,9200,17400,32000">
+<h3>Утро / день</h3><p class="muted">с 7:00 до 16:00</p>
+<div class="amount"><span class="price">3 750 ₽</span> <s class="muted" hidden></s></div>
+<p class="per muted"></p><p>Действует во всех 3 филиалах</p>
+<button class="btn" type="button" data-buy>Оформить абонемент</button></article>
+<article class="card tariff" data-prices="4800,8400,11500,22000,38000">
+<h3>Вечер</h3><p class="muted">с 16:00 до 22:00</p>
+<div class="amount"><span class="price">4 800 ₽</span> <s class="muted" hidden></s></div>
+<p class="per muted"></p><p>Действует во всех 3 филиалах</p>
+<button class="btn" type="button" data-buy>Оформить абонемент</button></article>
+<article class="card tariff card-hot" data-prices="5200,9400,13200,26000,40000">
+<span class="badge">Популярный</span><h3>Безлимит</h3><p class="muted">с 7:00 до 22:00</p>
+<div class="amount"><span class="price">5 200 ₽</span> <s class="muted" hidden></s></div>
+<p class="per muted"></p><p>Действует во всех 3 филиалах</p>
+<button class="btn btn-accent" type="button" data-buy>Оформить абонемент</button></article>
+<article class="card tariff" data-prices="2250,4000,5750,10500,19000">
+<h3>Выходной день</h3><p class="muted">Сб–Вс</p>
+<div class="amount"><span class="price">2 250 ₽</span> <s class="muted" hidden></s></div>
+<p class="per muted"></p><p>Действует во всех 3 филиалах</p>
+<button class="btn" type="button" data-buy>Оформить абонемент</button></article>
+      </div>
+      <article class="card single">
+        <div><h2>Разовое посещение</h2><p class="muted">Скидки и акции на разовое посещение не действуют. Отличный вариант, чтобы протестировать зал перед покупкой карты.</p></div>
+        <div class="price">900 ₽</div>
+      </article>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>Важные условия</h2>
+      <ul class="grid grid-3">
+        <li class="card"><h3>Единый абонемент</h3><p>Карты действуют сразу во всех 3 филиалах сети «СТАЛЬ».</p></li>
+        <li class="card"><h3>Подтверждение льгот</h3><p>Скидка предоставляется только при предъявлении подтверждающих документов.</p></li>
+        <li class="card"><h3>Дистанционное оформление</h3><p>Абонемент можно оформить онлайн через WhatsApp выбранного филиала.</p></li>
+      </ul>
+      <h2 style="margin-top:48px">Оформить в филиале</h2>
+      <div class="grid grid-3">
+<article class="card"><h3>ул. Б. Чижика, 29</h3><p><a class="more" href="tel:+79243695111">+7 924-369-51-11</a></p><a class="btn btn-accent" href="https://wa.me/79243695111" target="_blank" rel="noopener">Оформить в WhatsApp</a></article>
+<article class="card"><h3>ул. Кирова, 20/1</h3><p><a class="more" href="tel:+79245692111">+7 924-569-21-11</a></p><a class="btn btn-accent" href="https://wa.me/79245692111" target="_blank" rel="noopener">Оформить в WhatsApp</a></article>
+<article class="card"><h3>ул. Каландаришвили, 33</h3><p><a class="more" href="tel:+79247627111">+7 924-762-71-11</a></p><a class="btn btn-accent" href="https://wa.me/79247627111" target="_blank" rel="noopener">Оформить в WhatsApp</a></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ПОДВАЛ: копируйте на остальные страницы -->
+<footer class="footer">
+  <div class="container grid grid-3">
+    <div><a class="logo" href="index.html">СТАЛЬ</a><p class="muted">Пн–Пт 07:00–22:00<br>Сб–Вс 09:00–21:00</p></div>
+    <nav aria-label="Меню в подвале">
+      <a href="index.html">Главная</a><a href="clubs.html">Филиалы и карты</a><a href="equipment.html">Тренажёры</a><a href="prices.html">Абонементы</a><a href="contacts.html">Контакты</a>
+    </nav>
+    <div><a data-link="phone" href="tel:+79243695111">+7 924-369-51-11</a><a data-link="email" href="mailto:stal.fit_ykt@mail.ru">stal.fit_ykt@mail.ru</a><a data-link="vk" href="https://vk.ru/id710633212" target="_blank" rel="noopener">ВКонтакте</a><a data-link="telegram" href="https://t.me/stalfitykt" target="_blank" rel="noopener">Telegram</a><a data-link="whatsapp" href="https://wa.me/79243695111" target="_blank" rel="noopener">WhatsApp</a><p class="muted">© <span data-year>2026</span> СТАЛЬ</p></div>
+  </div>
+</footer>
+
+<dialog class="modal" id="buy" aria-labelledby="buy-title">
+  <h3 id="buy-title">Выберите филиал</h3>
+  <p class="muted" id="buy-summary"></p>
+  <div class="buy-list"><div><p><strong>ул. Б. Чижика, 29</strong></p><a class="btn wa" data-phone="79243695111" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="btn" href="tel:+79243695111">+7 924-369-51-11</a></div><div><p><strong>ул. Кирова, 20/1</strong></p><a class="btn wa" data-phone="79245692111" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="btn" href="tel:+79245692111">+7 924-569-21-11</a></div><div><p><strong>ул. Каландаришвили, 33</strong></p><a class="btn wa" data-phone="79247627111" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="btn" href="tel:+79247627111">+7 924-762-71-11</a></div></div>
+  <button class="btn" type="button" data-buy-close>Закрыть</button>
+</dialog>
+<script src="script.js?v=6" onerror="document.body.insertAdjacentHTML('afterbegin','<p class=js-error>Не загрузился script.js: положите его в одну папку со страницами.</p>')"></script>
+</body>
+</html>
