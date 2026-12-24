@@ -1,15 +1,14 @@
-/* ===== Контакты: меняются только здесь, на всех страницах сразу ===== */
+
 const LINKS = {
   telegram: 'https://t.me/stalfitykt',
   whatsapp: 'https://wa.me/79243695111',
   phone: 'tel:+79243695111',
   vk: 'https://vk.ru/id710633212',
   email: 'mailto:stal.fit_ykt@mail.ru',
-  // Ссылку на профиль MAX (вида https://max.ru/u/...) берут в приложении MAX
   max: ''
 };
 
-/* Подставляем адреса во все элементы с data-link="..." */
+
 function applyLinks(root) {
   root.querySelectorAll('[data-link]').forEach(a => {
     a.href = LINKS[a.dataset.link];
@@ -17,7 +16,6 @@ function applyLinks(root) {
   });
 }
 
-/* ===== Бургер-меню ===== */
 const burger = document.querySelector('.burger');
 const nav = document.querySelector('.nav');
 function setMenu(open) {
@@ -30,10 +28,8 @@ burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')))
 nav.addEventListener('click', e => { if (e.target.closest('a, button')) setMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 const wide = matchMedia('(min-width: 900px)');
-if (wide.addEventListener) wide.addEventListener('change', () => setMenu(false)); // старые iPhone это не умеют
+if (wide.addEventListener) wide.addEventListener('change', () => setMenu(false)); 
 
-/* ===== Окно записи: создаётся скриптом, в HTML его копировать не нужно =====
-   Кнопка открытия: любой элемент с атрибутом data-modal. Формы нет. */
 document.body.insertAdjacentHTML('beforeend', `
 <dialog class="modal" aria-labelledby="modal-title">
   <h3 id="modal-title">Запись на тренировку</h3>
@@ -50,23 +46,21 @@ const modal = document.querySelector('.modal:not(#buy)');
 document.addEventListener('click', e => {
   const opener = e.target.closest('[data-modal]');
   if (opener) {
-    const club = opener.dataset.club; // название филиала, если кнопка из его карточки
+    const club = opener.dataset.club; 
     modal.querySelector('p').textContent = 'Напишите или позвоните нам и назовите '
       + (club ? 'удобное время. Филиал: ' + club + '.' : 'удобный филиал и время.');
     modal.showModal();
     document.body.classList.add('lock');
   }
-  if (e.target === modal || e.target.closest('[data-close]')) modal.close(); // фон или кнопка
+  if (e.target === modal || e.target.closest('[data-close]')) modal.close(); 
 });
 modal.addEventListener('close', () => document.body.classList.remove('lock'));
 
-/* ===== Общее: ссылки, активный пункт меню, год ===== */
 applyLinks(document);
 const page = location.pathname.split('/').pop() || 'index.html';
 document.querySelectorAll('.nav a[href="' + page + '"]').forEach(a => a.setAttribute('aria-current', 'page'));
 document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 
-/* ===== Вкладки филиалов (работает только на clubs.html) ===== */
 const tabs = document.querySelectorAll('[data-tab]');
 if (tabs.length) {
   const panels = document.querySelectorAll('[data-branch]');
@@ -77,7 +71,6 @@ if (tabs.length) {
     tabs.forEach(t => {
       const active = t.dataset.tab === id;
       t.setAttribute('aria-pressed', active);
-      // прокручиваем только ленту вкладок, а не всю страницу
       if (active) t.parentElement.scrollTo({ left: t.offsetLeft - 4 });
     });
   };
@@ -89,7 +82,6 @@ if (tabs.length) {
   showBranch();
 }
 
-/* ===== Калькулятор абонементов (только prices.html) ===== */
 const tariffs = document.querySelectorAll('[data-prices]');
 if (tariffs.length) {
   const TERMS = [1, 2, 3, 6, 12];
@@ -110,7 +102,7 @@ if (tariffs.length) {
       card.querySelector('s').hidden = !discount;
       card.querySelector('.per').textContent = term > 1 ? '~' + rub(Math.round(price / term)) + ' / мес' : '';
       amount.classList.remove('flash');
-      void amount.offsetWidth; // перезапуск анимации
+      void amount.offsetWidth; 
       amount.classList.add('flash');
     });
   }
@@ -150,7 +142,6 @@ if (tariffs.length) {
   render();
 }
 
-/* ===== MAX: открываем профиль, а пока ссылки нет, копируем номер ===== */
 document.addEventListener('click', e => {
   const button = e.target.closest('[data-max]');
   if (!button) return;
@@ -162,7 +153,6 @@ document.addEventListener('click', e => {
     .catch(fail);
 });
 
-/* ===== Уведомление о cookie ===== */
 let seen = false;
 try { seen = localStorage.getItem('cookie-ok') === '1'; } catch (e) {}
 if (!seen) {
